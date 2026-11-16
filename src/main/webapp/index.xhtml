@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+
+<h:head>
+    <title>MarketJSF</title>
+    <meta charset="UTF-8" />
+</h:head>
+
+<h:body>
+    <h1>MarketJSF</h1>
+
+    <h:form id="hasieraForm">
+
+        <p>
+            <h:outputLabel for="izena" value="Zure izena: " />
+            <h:inputText id="izena" value="#{hasiera.izena}" />
+        </p>
+
+        <h:commandButton value="Probatu"
+                         action="#{hasiera.agurtu}" />
+
+        <p>
+            <h:outputText value="#{hasiera.mezua}" />
+        </p>
+
+        <h:messages style="color: red;" />
+
+    </h:form>
+</h:body>
+
+</html>
