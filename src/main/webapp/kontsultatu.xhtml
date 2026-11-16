@@ -10,10 +10,19 @@
 
 	<h1>Eskaintzak kontsultatu</h1>
 
-	<p>Hemen produktu bat aukeratu eta haren eskaintzak kontsultatzeko
-		aukera gehituko dugu.</p>
+	<h:form id="kontsultaForm">
 
-	<h:messages style="color: red;" />
+		<p>
+			<h:outputLabel for="bilaketa" value="Bilatzeko testua: " />
+
+			<h:inputText id="bilaketa" value="#{kontsultatu.bilaketa}" />
+		</p>
+
+		<h:commandButton value="Bilatu" action="#{kontsultatu.bilatu}" />
+
+		<h:messages style="color: red;" />
+
+	</h:form>
 
 	<p>
 		<h:button value="Hasierara itzuli" outcome="index" />
