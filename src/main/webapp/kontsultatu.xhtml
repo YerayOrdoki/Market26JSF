@@ -1,32 +1,93 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
 
 <h:head>
-	<title>MarketJSF - Eskaintzak kontsultatu</title>
-	<meta charset="UTF-8" />
+    <title>MarketJSF - Eskaintzak kontsultatu</title>
+    <meta charset="UTF-8" />
 </h:head>
 
 <h:body>
 
-	<h1>Eskaintzak kontsultatu</h1>
+    <h1>Eskaintzak kontsultatu</h1>
 
-	<h:form id="kontsultaForm">
+    <h:form id="kontsultaForm">
 
-		<p>
-			<h:outputLabel for="bilaketa" value="Bilatzeko testua: " />
+        <p>
+            <h:outputLabel for="bilaketa"
+                           value="Bilatzeko testua: " />
 
-			<h:inputText id="bilaketa" value="#{kontsultatu.bilaketa}" />
-		</p>
+            <h:inputText id="bilaketa"
+                         value="#{kontsultatu.bilaketa}" />
 
-		<h:commandButton value="Bilatu" action="#{kontsultatu.bilatu}" />
+            <h:commandButton value="Bilatu"
+                             action="#{kontsultatu.bilatu}" />
+        </p>
 
-		<h:messages style="color: red;" />
+        <h:messages style="color: red;" />
 
-	</h:form>
+        <h:dataTable value="#{kontsultatu.eskaintzak}"
+                     var="eskaintza"
+                     border="1"
+                     cellpadding="8"
+                     cellspacing="0"
+                     rendered="#{not empty kontsultatu.eskaintzak}">
 
-	<p>
-		<h:button value="Hasierara itzuli" outcome="index" />
-	</p>
+            <h:column>
+                <f:facet name="header">
+                    Zenbakia
+                </f:facet>
+
+                <h:outputText value="#{eskaintza.saleNumber}" />
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">
+                    Izenburua
+                </f:facet>
+
+                <h:outputText value="#{eskaintza.title}" />
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">
+                    Deskribapena
+                </f:facet>
+
+                <h:outputText value="#{eskaintza.description}" />
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">
+                    Prezioa (€)
+                </f:facet>
+
+                <h:outputText value="#{eskaintza.price}">
+                    <f:convertNumber minFractionDigits="2"
+                                     maxFractionDigits="2" />
+                </h:outputText>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">
+                    Argitaratze-data
+                </f:facet>
+
+                <h:outputText value="#{eskaintza.publicationDate}">
+                    <f:convertDateTime pattern="yyyy-MM-dd"
+                                       timeZone="Europe/Madrid" />
+                </h:outputText>
+            </h:column>
+
+        </h:dataTable>
+
+    </h:form>
+
+    <p>
+        <h:button value="Hasierara itzuli"
+                  outcome="index" />
+    </p>
 
 </h:body>
 
