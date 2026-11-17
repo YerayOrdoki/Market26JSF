@@ -1,23 +1,188 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="jakarta.faces.passthrough">
 
 <h:head>
-	<title>MarketJSF - Eskaintza sortu</title>
-	<meta charset="UTF-8" />
+    <title>MarketJSF - Eskaintza sortu</title>
+    <meta charset="UTF-8" />
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .formularioa {
+            border-spacing: 12px;
+        }
+
+        .etiketa {
+            vertical-align: top;
+            padding-top: 6px;
+        }
+
+        .eremua {
+            width: 300px;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+
+        .botoiak {
+            margin-top: 15px;
+        }
+
+        .errorea {
+            color: #b00020;
+        }
+
+        .arrakasta {
+            color: #16702b;
+        }
+
+        .laguntza {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.85em;
+            color: #555;
+        }
+    </style>
 </h:head>
 
 <h:body>
 
-	<h1>Eskaintza sortu</h1>
+    <h1>Eskaintza sortu</h1>
 
-	<p>Hemen eskaintza berriaren datuak sartzeko formularioa gehituko
-		dugu.</p>
+    <h:form id="sortuForm"
+            enctype="multipart/form-data">
 
-	<h:messages style="color: red;" />
+        <h:messages id="mezuak"
+                    infoClass="arrakasta"
+                    warnClass="errorea"
+                    errorClass="errorea"
+                    fatalClass="errorea" />
 
-	<p>
-		<h:button value="Hasierara itzuli" outcome="index" />
-	</p>
+        <h:panelGrid columns="2"
+                     styleClass="formularioa"
+                     columnClasses="etiketa,balioa">
+
+            <h:outputLabel for="izenburua"
+                           value="Izenburua:" />
+
+            <h:inputText id="izenburua"
+                         value="#{sortu.izenburua}"
+                         styleClass="eremua"
+                         required="true"
+                         requiredMessage="Idatzi izenburua." />
+
+
+            <h:outputLabel for="deskribapena"
+                           value="Deskribapena:" />
+
+            <h:inputTextarea id="deskribapena"
+                             value="#{sortu.deskribapena}"
+                             styleClass="eremua"
+                             rows="4"
+                             required="true"
+                             requiredMessage="Idatzi deskribapena." />
+
+
+            <h:outputLabel for="prezioa"
+                           value="Prezioa (€):" />
+
+            <h:inputText id="prezioa"
+                         value="#{sortu.prezioa}"
+                         styleClass="eremua"
+                         required="true"
+                         requiredMessage="Idatzi prezioa."
+                         converterMessage="Prezioak zenbaki bat izan behar du. Adibidez: 25.50." />
+
+
+            <h:outputLabel for="egoera"
+                           value="Produktuaren egoera:" />
+
+            <h:selectOneMenu id="egoera"
+                             value="#{sortu.egoera}"
+                             styleClass="eremua">
+
+                <f:selectItem itemValue="0"
+                              itemLabel="Berria" />
+
+                <f:selectItem itemValue="1"
+                              itemLabel="Oso ona" />
+
+                <f:selectItem itemValue="2"
+                              itemLabel="Egokia" />
+
+                <f:selectItem itemValue="3"
+                              itemLabel="Oso zaharra" />
+
+            </h:selectOneMenu>
+
+
+            <h:outputLabel for="argitaratzeData"
+                           value="Argitaratze-data:" />
+
+            <h:panelGroup>
+
+                <h:inputText id="argitaratzeData"
+                             value="#{sortu.argitaratzeData}"
+                             styleClass="eremua"
+                             required="true"
+                             requiredMessage="Idatzi argitaratze-data."
+                             converterMessage="Erabili uuuu-hh-ee formatua; adibidez, 2026-11-17.">
+
+                    <f:convertDateTime pattern="yyyy-MM-dd"
+                                       timeZone="Europe/Madrid" />
+
+                </h:inputText>
+
+                <h:outputText value="Formatua: uuuu-hh-ee"
+                              styleClass="laguntza" />
+
+            </h:panelGroup>
+
+
+            <h:outputLabel for="saltzaileEmaila"
+                           value="Saltzailearen emaila:" />
+
+            <h:inputText id="saltzaileEmaila"
+                         value="#{sortu.saltzaileEmaila}"
+                         styleClass="eremua"
+                         required="true"
+                         requiredMessage="Idatzi saltzailearen emaila." />
+
+
+            <h:outputLabel for="irudia"
+                           value="Produktuaren irudia:" />
+
+            <h:panelGroup>
+
+                <h:inputFile id="irudia"
+                             value="#{sortu.irudia}"
+                             p:accept="image/jpeg,image/png" />
+
+                <h:outputText value="Aukerakoa. JPG edo PNG, gehienez 5 MB."
+                              styleClass="laguntza" />
+
+            </h:panelGroup>
+
+        </h:panelGrid>
+
+        <div class="botoiak">
+
+            <h:commandButton value="Sortu eskaintza"
+                             action="#{sortu.sortuEskaintza}" />
+
+        </div>
+
+    </h:form>
+
+    <p>
+        <h:button value="Hasierara itzuli"
+                  outcome="index" />
+    </p>
 
 </h:body>
 
