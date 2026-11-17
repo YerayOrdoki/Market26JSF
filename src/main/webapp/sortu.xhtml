@@ -8,46 +8,7 @@
     <title>MarketJSF - Eskaintza sortu</title>
     <meta charset="UTF-8" />
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-        }
-
-        .formularioa {
-            border-spacing: 12px;
-        }
-
-        .etiketa {
-            vertical-align: top;
-            padding-top: 6px;
-        }
-
-        .eremua {
-            width: 300px;
-            padding: 6px;
-            box-sizing: border-box;
-        }
-
-        .botoiak {
-            margin-top: 15px;
-        }
-
-        .errorea {
-            color: #b00020;
-        }
-
-        .arrakasta {
-            color: #16702b;
-        }
-
-        .laguntza {
-            display: block;
-            margin-top: 4px;
-            font-size: 0.85em;
-            color: #555;
-        }
-    </style>
+    <h:outputStylesheet name="css/style.css" />
 </h:head>
 
 <h:body>
@@ -163,7 +124,7 @@
                              value="#{sortu.irudia}"
                              p:accept="image/jpeg,image/png" />
 
-                <h:outputText value="Aukerakoa. JPG edo PNG, gehienez 5 MB."
+                <h:outputText value="Aukerakoa. JPG edo PNG irudia."
                               styleClass="laguntza" />
 
             </h:panelGroup>
