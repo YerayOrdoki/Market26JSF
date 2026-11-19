@@ -32,7 +32,7 @@
                            value="Izenburua:" />
 
             <h:inputText id="izenburua"
-                         value="#{sortu.izenburua}"
+                         value="#{eskaintzaBean.izenburua}"
                          styleClass="eremua"
                          required="true"
                          requiredMessage="Idatzi izenburua." />
@@ -42,7 +42,7 @@
                            value="Deskribapena:" />
 
             <h:inputTextarea id="deskribapena"
-                             value="#{sortu.deskribapena}"
+                             value="#{eskaintzaBean.deskribapena}"
                              styleClass="eremua"
                              rows="4"
                              required="true"
@@ -53,7 +53,7 @@
                            value="Prezioa (€):" />
 
             <h:inputText id="prezioa"
-                         value="#{sortu.prezioa}"
+                         value="#{eskaintzaBean.prezioa}"
                          styleClass="eremua"
                          required="true"
                          requiredMessage="Idatzi prezioa."
@@ -64,7 +64,7 @@
                            value="Produktuaren egoera:" />
 
             <h:selectOneMenu id="egoera"
-                             value="#{sortu.egoera}"
+                             value="#{eskaintzaBean.egoera}"
                              styleClass="eremua">
 
                 <f:selectItem itemValue="0"
@@ -88,11 +88,11 @@
             <h:panelGroup>
 
                 <h:inputText id="argitaratzeData"
-                             value="#{sortu.argitaratzeData}"
+                             value="#{eskaintzaBean.argitaratzeData}"
                              styleClass="eremua"
                              required="true"
                              requiredMessage="Idatzi argitaratze-data."
-                             converterMessage="Erabili uuuu-hh-ee formatua; adibidez, 2026-11-17.">
+                             converterMessage="Erabili uuuu-hh-ee formatua; adibidez, 2026-11-19.">
 
                     <f:convertDateTime pattern="yyyy-MM-dd"
                                        timeZone="Europe/Madrid" />
@@ -109,7 +109,7 @@
                            value="Saltzailearen emaila:" />
 
             <h:inputText id="saltzaileEmaila"
-                         value="#{sortu.saltzaileEmaila}"
+                         value="#{eskaintzaBean.saltzaileEmaila}"
                          styleClass="eremua"
                          required="true"
                          requiredMessage="Idatzi saltzailearen emaila." />
@@ -121,7 +121,7 @@
             <h:panelGroup>
 
                 <h:inputFile id="irudia"
-                             value="#{sortu.irudia}"
+                             value="#{eskaintzaBean.irudia}"
                              p:accept="image/jpeg,image/png" />
 
                 <h:outputText value="Aukerakoa. JPG edo PNG irudia."
@@ -134,7 +134,7 @@
         <div class="botoiak">
 
             <h:commandButton value="Sortu eskaintza"
-                             action="#{sortu.sortuEskaintza}" />
+                             action="#{eskaintzaBean.sortuEskaintza}" />
 
         </div>
 

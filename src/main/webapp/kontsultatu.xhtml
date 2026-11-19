@@ -19,20 +19,20 @@
                            value="Bilatzeko testua: " />
 
             <h:inputText id="bilaketa"
-                         value="#{kontsultatu.bilaketa}" />
+                         value="#{eskaintzaBean.bilaketa}" />
 
             <h:commandButton value="Bilatu"
-                             action="#{kontsultatu.bilatu}" />
+                             action="#{eskaintzaBean.bilatu}" />
         </p>
 
         <h:messages style="color: red;" />
 
-        <h:dataTable value="#{kontsultatu.eskaintzak}"
+        <h:dataTable value="#{eskaintzaBean.eskaintzak}"
                      var="eskaintza"
                      border="1"
                      cellpadding="8"
                      cellspacing="0"
-                     rendered="#{not empty kontsultatu.eskaintzak}">
+                     rendered="#{not empty eskaintzaBean.eskaintzak}">
 
             <h:column>
                 <f:facet name="header">
