@@ -74,6 +74,14 @@
 			<scope>test</scope>
 		</dependency>
 
+		<!-- PrimeFaces: egutegia eta bestelako JSF osagaiak -->
+		<dependency>
+			<groupId>org.primefaces</groupId>
+			<artifactId>primefaces</artifactId>
+			<version>15.0.19</version>
+			<classifier>jakarta</classifier>
+		</dependency>
+
 	</dependencies>
 
 	<build>
