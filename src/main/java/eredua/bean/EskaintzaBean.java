@@ -22,7 +22,7 @@ import jakarta.servlet.http.Part;
 
 @Named("eskaintzaBean")
 @SessionScoped
-public class EskaintzaBean {
+public class EskaintzaBean implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private Sale aukeratutakoEskaintza;
 
