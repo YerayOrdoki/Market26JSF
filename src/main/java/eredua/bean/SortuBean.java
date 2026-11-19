@@ -21,153 +21,123 @@ import jakarta.servlet.http.Part;
 @RequestScoped
 public class SortuBean {
 
-    private String izenburua;
-    private String deskribapena;
-    private int egoera;
-    private Float prezioa;
-    private Date argitaratzeData = new Date();
-    private String saltzaileEmaila;
-    private Part irudia;
+	private String izenburua;
+	private String deskribapena;
+	private int egoera;
+	private Float prezioa;
+	private Date argitaratzeData = new Date();
+	private String saltzaileEmaila;
+	private Part irudia;
 
-    public void sortuEskaintza() {
+	public void sortuEskaintza() {
 
-        File fitxategia = null;
+		File fitxategia = null;
 
-        try {
-            fitxategia = prestatuIrudia();
+		try {
+			fitxategia = prestatuIrudia();
 
-            Sale eskaintza = FacadeBean.getBusinessLogic().createSale(
-                    izenburua,
-                    deskribapena,
-                    egoera,
-                    prezioa,
-                    UtilDate.trim(argitaratzeData),
-                    saltzaileEmaila,
-                    fitxategia
-            );
+			Sale eskaintza = FacadeBean.getBusinessLogic().createSale(izenburua, deskribapena, egoera, prezioa,
+					UtilDate.trim(argitaratzeData), saltzaileEmaila, fitxategia);
 
-            if (eskaintza == null) {
-                mezua(
-                        FacesMessage.SEVERITY_ERROR,
-                        "Ez da eskaintza sortu."
-                );
-            } else {
-                mezua(
-                        FacesMessage.SEVERITY_INFO,
-                        "Eskaintza ondo sortu da."
-                );
-            }
+			if (eskaintza == null) {
+				mezua(FacesMessage.SEVERITY_ERROR, "Ez da eskaintza sortu.");
+			} else {
+				mezua(FacesMessage.SEVERITY_INFO, "Eskaintza ondo sortu da.");
+			}
 
-        } catch (Exception e) {
-            e.printStackTrace();
+		} catch (Exception e) {
+			e.printStackTrace();
 
-            mezua(
-                    FacesMessage.SEVERITY_ERROR,
-                    e.getMessage()
-            );
+			mezua(FacesMessage.SEVERITY_ERROR, e.getMessage());
 
-        } finally {
-            if (fitxategia != null) {
-                try {
-                    Files.deleteIfExists(fitxategia.toPath());
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        }
-    }
+		} finally {
+			if (fitxategia != null) {
+				try {
+					Files.deleteIfExists(fitxategia.toPath());
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+			}
+		}
+	}
 
-    private File prestatuIrudia() throws IOException {
+	private File prestatuIrudia() throws IOException {
+		if (irudia == null || irudia.getSize() == 0) {
+			return null;
+		}
 
-        if (irudia == null || irudia.getSize() == 0) {
-            return null;
-        }
+		Files.createDirectories(Paths.get("src", "main", "resources", "images"));
 
-        Files.createDirectories(
-                Paths.get("src", "main", "resources", "images")
-        );
+		Path tmp = Files.createTempFile("market-irudia-", ".png");
 
-        Path behinBehinekoa = Files.createTempFile(
-                "market-irudia-", ".png"
-        );
+		try (InputStream input = irudia.getInputStream()) {
+			Files.copy(input, tmp, StandardCopyOption.REPLACE_EXISTING);
+		} catch (IOException e) {
+			Files.deleteIfExists(tmp);
+			throw e;
+		}
 
-        try (InputStream input = irudia.getInputStream()) {
-            Files.copy(
-                    input,
-                    behinBehinekoa,
-                    StandardCopyOption.REPLACE_EXISTING
-            );
-        } catch (IOException e) {
-            Files.deleteIfExists(behinBehinekoa);
-            throw e;
-        }
+		return tmp.toFile();
+	}
 
-        return behinBehinekoa.toFile();
-    }
+	private void mezua(FacesMessage.Severity maila, String testua) {
 
-    private void mezua(
-            FacesMessage.Severity maila,
-            String testua) {
+		FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(maila, testua, null));
+	}
 
-        FacesContext.getCurrentInstance().addMessage(
-                null,
-                new FacesMessage(maila, testua, null)
-        );
-    }
+	public String getIzenburua() {
+		return izenburua;
+	}
 
-    public String getIzenburua() {
-        return izenburua;
-    }
+	public void setIzenburua(String izenburua) {
+		this.izenburua = izenburua;
+	}
 
-    public void setIzenburua(String izenburua) {
-        this.izenburua = izenburua;
-    }
+	public String getDeskribapena() {
+		return deskribapena;
+	}
 
-    public String getDeskribapena() {
-        return deskribapena;
-    }
+	public void setDeskribapena(String deskribapena) {
+		this.deskribapena = deskribapena;
+	}
 
-    public void setDeskribapena(String deskribapena) {
-        this.deskribapena = deskribapena;
-    }
+	public int getEgoera() {
+		return egoera;
+	}
 
-    public int getEgoera() {
-        return egoera;
-    }
+	public void setEgoera(int egoera) {
+		this.egoera = egoera;
+	}
 
-    public void setEgoera(int egoera) {
-        this.egoera = egoera;
-    }
+	public Float getPrezioa() {
+		return prezioa;
+	}
 
-    public Float getPrezioa() {
-        return prezioa;
-    }
+	public void setPrezioa(Float prezioa) {
+		this.prezioa = prezioa;
+	}
 
-    public void setPrezioa(Float prezioa) {
-        this.prezioa = prezioa;
-    }
+	public Date getArgitaratzeData() {
+		return argitaratzeData;
+	}
 
-    public Date getArgitaratzeData() {
-        return argitaratzeData;
-    }
+	public void setArgitaratzeData(Date argitaratzeData) {
+		this.argitaratzeData = argitaratzeData;
+	}
 
-    public void setArgitaratzeData(Date argitaratzeData) {
-        this.argitaratzeData = argitaratzeData;
-    }
+	public String getSaltzaileEmaila() {
+		return saltzaileEmaila;
+	}
 
-    public String getSaltzaileEmaila() {
-        return saltzaileEmaila;
-    }
+	public void setSaltzaileEmaila(String saltzaileEmaila) {
+		this.saltzaileEmaila = saltzaileEmaila;
+	}
 
-    public void setSaltzaileEmaila(String saltzaileEmaila) {
-        this.saltzaileEmaila = saltzaileEmaila;
-    }
+	public Part getIrudia() {
+		return irudia;
+	}
 
-    public Part getIrudia() {
-        return irudia;
-    }
-
-    public void setIrudia(Part irudia) {
-        this.irudia = irudia;
-    }
+	public void setIrudia(Part irudia) {
+		this.irudia = irudia;
+	}
 }
