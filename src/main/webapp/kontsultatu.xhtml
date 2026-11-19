@@ -79,6 +79,13 @@
                                        timeZone="Europe/Madrid" />
                 </h:outputText>
             </h:column>
+            
+            <h:column>
+            	<f:facet name="header">
+            		Xehetasunak
+            	</f:facet>
+            	<h:commandButton value="ikusi" action="#{eskaintzaBean.ikusiEskaintza(eskaintza)}" />
+            </h:column>
 
         </h:dataTable>
 

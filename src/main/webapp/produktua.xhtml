@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
+
+<h:head>
+	<title>Produktuaren xehetasunak</title>
+	<meta charset="UTF-8" />
+
+	<h:outputStylesheet name="css/style.css" />
+</h:head>
+
+<h:body>
+	<h1>Produktuaren xehetasunak</h1>
+
+	<h:panelGroup layout="block"
+		rendered="#{not empty eskaintzaBean.aukeratutakoEskaintza}">
+
+		<h2>
+			<h:outputText value="#{eskaintzaBean.aukeratutakoEskaintza.title}" />
+		</h2>
+
+		<p>
+			<h:outputText
+				value="#{eskaintzaBean.aukeratutakoEskaintza.description}" />
+		</p>
+
+		<p>
+			Prezioa:
+			<h:outputText value="#{eskaintzaBean.aukeratutakoEskaintza.price}" />
+			€
+		</p>
+
+	</h:panelGroup>
+
+	<h:panelGroup layout="block"
+		rendered="#{empty eskaintzaBean.aukeratutakoEskaintza}">
+		<p>Ez duzu produkturik aukeratu.</p>
+	</h:panelGroup>
+
+	<h:button value="Eskaintzetara itzuli" outcome="kontsultatu" />
+
+</h:body>
+</html>
