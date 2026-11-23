@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
-	xmlns:f="jakarta.faces.core"  xmlns:ui="jakarta.faces.facelets">
+	xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets">
 
 <h:head>
 	<title>Produktuaren xehetasunak</title>
@@ -23,8 +23,9 @@
 				value="#{eskaintzaBean.produktuarenIrudia}" />
 
 			<h:panelGroup rendered="#{not empty produktuIrudia}">
-				<img src="#{produktuIrudia}" alt="Produktuaren irudia"
-					class="produktu-irudia" />
+				<img src="#{eskaintzaBean.produktuarenIrudia}"
+					alt="Produktuaren irudia" class="produktu-irudia"
+					style="display: block; width: 200px; max-width: 100%; height: 160px; object-fit: contain; margin: 20px auto;" />
 			</h:panelGroup>
 
 			<h:outputText value="Produktu honek ez dauka irudirik eskuragarri."

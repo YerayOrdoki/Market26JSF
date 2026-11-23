@@ -222,12 +222,12 @@ input[type="submit"]:hover, input[type="button"]:hover, button:hover {
 		overflow-x: auto;
 	}
 	.produktu-irudia {
-		display: block;
-		max-width: 100%;
-		width: 350px;
-		max-height: 350px;
-		object-fit: contain;
-		margin: 20px auto;
-		border-radius: 8px;
-	}
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    height: 160px;
+    object-fit: contain;
+    margin: 15px auto;
+    border-radius: 6px;
+}
 }
