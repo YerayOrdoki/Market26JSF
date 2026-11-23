@@ -1,28 +1,28 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html">
 
 <h:head>
-    <title>MarketJSF - Hasiera</title>
-    <meta charset="UTF-8" />
+	<title>MarketJSF - Hasiera</title>
+	<meta charset="UTF-8" />
+	<h:outputStylesheet name="css/style.css" />
 </h:head>
 
 <h:body>
 
-    <h1>MarketJSF</h1>
-    <h2>Aukeratu eragiketa</h2>
+	<h1>MarketJSF</h1>
+	<h2>Aukeratu eragiketa</h2>
 
-    <p>
-        <h:button value="Eskaintzak kontsultatu"
-                  outcome="kontsultatu" />
-    </p>
+	<div class="menua">
+		<p>
+			<h:button value="Eskaintzak kontsultatu" outcome="kontsultatu" />
+		</p>
 
-    <p>
-        <h:button value="Eskaintza sortu"
-                  outcome="sortu" />
-    </p>
+		<p>
+			<h:button value="Eskaintza sortu" outcome="sortu" />
+		</p>
+	</div>
 
-    <h:messages style="color: red;" />
+	<h:messages style="color: red;" />
 
 </h:body>
 

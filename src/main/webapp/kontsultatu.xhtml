@@ -1,100 +1,93 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
 
 <h:head>
-    <title>MarketJSF - Eskaintzak kontsultatu</title>
-    <meta charset="UTF-8" />
+	<title>MarketJSF - Eskaintzak kontsultatu</title>
+	<meta charset="UTF-8" />
+	<h:outputStylesheet name="css/style.css" />
+
 </h:head>
 
 <h:body>
 
-    <h1>Eskaintzak kontsultatu</h1>
+	<h1>Eskaintzak kontsultatu</h1>
 
-    <h:form id="kontsultaForm">
+	<h:form id="kontsultaForm">
 
-        <p>
-            <h:outputLabel for="bilaketa"
-                           value="Bilatzeko testua: " />
+		<p class="bilaketa">
+			<h:outputLabel for="bilaketa" value="Bilatzeko testua: " />
 
-            <h:inputText id="bilaketa"
-                         value="#{eskaintzaBean.bilaketa}" />
+			<h:inputText id="bilaketa" value="#{eskaintzaBean.bilaketa}" />
 
-            <h:commandButton value="Bilatu"
-                             action="#{eskaintzaBean.bilatu}" />
-        </p>
+			<h:commandButton value="Bilatu" action="#{eskaintzaBean.bilatu}" />
+		</p>
 
-        <h:messages style="color: red;" />
+		<h:messages style="color: red;" />
 
-        <h:dataTable value="#{eskaintzaBean.eskaintzak}"
-                     var="eskaintza"
-                     border="1"
-                     cellpadding="8"
-                     cellspacing="0"
-                     rendered="#{not empty eskaintzaBean.eskaintzak}">
+		<h:dataTable value="#{eskaintzaBean.eskaintzak}" var="eskaintza"
+			styleClass="eskaintzak"
+			rendered="#{not empty eskaintzaBean.eskaintzak}">
 
-            <h:column>
-                <f:facet name="header">
+			<h:column>
+				<f:facet name="header">
                     Zenbakia
                 </f:facet>
 
-                <h:outputText value="#{eskaintza.saleNumber}" />
-            </h:column>
+				<h:outputText value="#{eskaintza.saleNumber}" />
+			</h:column>
 
-            <h:column>
-                <f:facet name="header">
+			<h:column>
+				<f:facet name="header">
                     Izenburua
                 </f:facet>
 
-                <h:outputText value="#{eskaintza.title}" />
-            </h:column>
+				<h:outputText value="#{eskaintza.title}" />
+			</h:column>
 
-            <h:column>
-                <f:facet name="header">
+			<h:column>
+				<f:facet name="header">
                     Deskribapena
                 </f:facet>
 
-                <h:outputText value="#{eskaintza.description}" />
-            </h:column>
+				<h:outputText value="#{eskaintza.description}" />
+			</h:column>
 
-            <h:column>
-                <f:facet name="header">
+			<h:column>
+				<f:facet name="header">
                     Prezioa (€)
                 </f:facet>
 
-                <h:outputText value="#{eskaintza.price}">
-                    <f:convertNumber minFractionDigits="2"
-                                     maxFractionDigits="2" />
-                </h:outputText>
-            </h:column>
+				<h:outputText value="#{eskaintza.price}">
+					<f:convertNumber minFractionDigits="2" maxFractionDigits="2" />
+				</h:outputText>
+			</h:column>
 
-            <h:column>
-                <f:facet name="header">
+			<h:column>
+				<f:facet name="header">
                     Argitaratze-data
                 </f:facet>
 
-                <h:outputText value="#{eskaintza.publicationDate}">
-                    <f:convertDateTime pattern="yyyy-MM-dd"
-                                       timeZone="Europe/Madrid" />
-                </h:outputText>
-            </h:column>
-            
-            <h:column>
-            	<f:facet name="header">
+				<h:outputText value="#{eskaintza.publicationDate}">
+					<f:convertDateTime pattern="yyyy-MM-dd" timeZone="Europe/Madrid" />
+				</h:outputText>
+			</h:column>
+
+			<h:column>
+				<f:facet name="header">
             		Xehetasunak
             	</f:facet>
-            	<h:commandButton value="ikusi" action="#{eskaintzaBean.ikusiEskaintza(eskaintza)}" />
-            </h:column>
+				<h:commandButton value="ikusi"
+					action="#{eskaintzaBean.ikusiEskaintza(eskaintza)}" />
+			</h:column>
 
-        </h:dataTable>
+		</h:dataTable>
 
-    </h:form>
+	</h:form>
 
-    <p>
-        <h:button value="Hasierara itzuli"
-                  outcome="index" />
-    </p>
+	<p>
+		<h:button value="Hasierara itzuli" outcome="index" />
+	</p>
 
 </h:body>
 
