@@ -65,6 +65,7 @@ public class EskaintzaBean implements Serializable {
 				erakutsiMezua(FacesMessage.SEVERITY_ERROR, "Ez da eskaintza sortu.");
 			} else {
 				erakutsiMezua(FacesMessage.SEVERITY_INFO, "Eskaintza ondo sortu da.");
+				garbituFormularioa();
 			}
 
 		} catch (Exception e) {
@@ -84,48 +85,14 @@ public class EskaintzaBean implements Serializable {
 		}
 	}
 
-	private File prestatuIrudia() throws IOException {
-		if (irudia == null || irudia.getSize() == 0) {
-			return null;
-		}
-
-		Files.createDirectories(Paths.get("src", "main", "resources", "images"));
-
-		Path behinBehinekoa = Files.createTempFile("market-irudia-", ".png");
-
-		try (InputStream input = irudia.getInputStream()) {
-			Files.copy(input, behinBehinekoa, StandardCopyOption.REPLACE_EXISTING);
-		} catch (IOException e) {
-			Files.deleteIfExists(behinBehinekoa);
-			throw e;
-		}
-
-		return behinBehinekoa.toFile();
-	}
-
-	public String getProduktuarenIrudia() {
-		if (aukeratutakoEskaintza == null || aukeratutakoEskaintza.getFile() == null
-				|| aukeratutakoEskaintza.getFile().isBlank()) {
-			return null;
-		}
-
-		Path karpeta = Paths.get("src", "main", "resources", "images").toAbsolutePath().normalize();
-
-		Path fitxategia = karpeta.resolve(aukeratutakoEskaintza.getFile()).normalize();
-
-		if (!fitxategia.startsWith(karpeta) || !Files.isRegularFile(fitxategia)) {
-			return null;
-		}
-
-		try {
-			byte[] edukia = Files.readAllBytes(fitxategia);
-
-			return "data:image/png;base64," + Base64.getEncoder().encodeToString(edukia);
-
-		} catch (IOException e) {
-			e.printStackTrace();
-			return null;
-		}
+	private void garbituFormularioa() {
+		izenburua = null;
+		deskribapena = null;
+		egoera = 0;
+		prezioa = null;
+		argitaratzeData = null;
+		saltzaileEmaila = null;
+		irudia = null;
 	}
 
 	public void bilatu() {
@@ -240,5 +207,49 @@ public class EskaintzaBean implements Serializable {
 
 	public void setEskaintzak(List<Sale> eskaintzak) {
 		this.eskaintzak = eskaintzak;
+	}
+
+	private File prestatuIrudia() throws IOException {
+		if (irudia == null || irudia.getSize() == 0) {
+			return null;
+		}
+
+		Files.createDirectories(Paths.get("src", "main", "resources", "images"));
+
+		Path behinBehinekoa = Files.createTempFile("market-irudia-", ".png");
+
+		try (InputStream input = irudia.getInputStream()) {
+			Files.copy(input, behinBehinekoa, StandardCopyOption.REPLACE_EXISTING);
+		} catch (IOException e) {
+			Files.deleteIfExists(behinBehinekoa);
+			throw e;
+		}
+
+		return behinBehinekoa.toFile();
+	}
+
+	public String getProduktuarenIrudia() {
+		if (aukeratutakoEskaintza == null || aukeratutakoEskaintza.getFile() == null
+				|| aukeratutakoEskaintza.getFile().isBlank()) {
+			return null;
+		}
+
+		Path karpeta = Paths.get("src", "main", "resources", "images").toAbsolutePath().normalize();
+
+		Path fitxategia = karpeta.resolve(aukeratutakoEskaintza.getFile()).normalize();
+
+		if (!fitxategia.startsWith(karpeta) || !Files.isRegularFile(fitxategia)) {
+			return null;
+		}
+
+		try {
+			byte[] edukia = Files.readAllBytes(fitxategia);
+
+			return "data:image/png;base64," + Base64.getEncoder().encodeToString(edukia);
+
+		} catch (IOException e) {
+			e.printStackTrace();
+			return null;
+		}
 	}
 }
