@@ -1,242 +1,233 @@
 /* Oinarrizko konfigurazioa */
 * {
-    box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 html {
-    min-height: 100%;
-    background-color: #f0f2f5;
+	min-height: 100%;
+	background-color: #f0f2f5;
 }
 
 /* Orrialdearen kutxa nagusia */
 body {
-    width: calc(100% - 40px);
-    max-width: 1000px;
-    margin: 50px auto;
-    padding: 35px;
-    background-color: white;
-    border: 1px solid #e0e4e8;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-    font-family: Arial, sans-serif;
-    color: #333;
-    line-height: 1.5;
-    text-align: center;
+	width: calc(100% - 40px);
+	max-width: 1000px;
+	margin: 50px auto;
+	padding: 35px;
+	background-color: white;
+	border: 1px solid #e0e4e8;
+	border-radius: 10px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+	font-family: Arial, sans-serif;
+	color: #333;
+	line-height: 1.5;
+	text-align: center;
 }
 
 /* Izenburuak */
 h1 {
-    margin: 0 0 25px;
-    color: #285779;
-    font-size: 28px;
+	margin: 0 0 25px;
+	color: #285779;
+	font-size: 28px;
 }
 
 h2 {
-    margin-bottom: 25px;
-    color: #555;
-    font-size: 20px;
-    font-weight: normal;
+	margin-bottom: 25px;
+	color: #555;
+	font-size: 20px;
+	font-weight: normal;
 }
 
 /* Formularioa */
 form {
-    margin: 0 auto;
+	margin: 0 auto;
 }
 
 .formularioa {
-    width: 100%;
-    max-width: 620px;
-    margin: 0 auto;
-    border-spacing: 0 16px;
-    text-align: left;
+	width: 100%;
+	max-width: 620px;
+	margin: 0 auto;
+	border-spacing: 0 16px;
+	text-align: left;
 }
 
 .etiketa {
-    width: 210px;
-    padding-right: 20px;
-    padding-top: 10px;
-    vertical-align: top;
-    font-weight: bold;
+	width: 210px;
+	padding-right: 20px;
+	padding-top: 10px;
+	vertical-align: top;
+	font-weight: bold;
 }
 
 .balioa {
-    text-align: left;
+	text-align: left;
 }
 
 /* Sarrera-eremuak */
-input[type="text"],
-input[type="password"],
-input[type="email"],
-textarea,
-select {
-    max-width: 100%;
-    padding: 10px;
-    border: 1px solid #c8d0d8;
-    border-radius: 5px;
-    background-color: white;
-    color: #333;
-    font-family: inherit;
-    font-size: 14px;
+input[type="text"], input[type="password"], input[type="email"],
+	textarea, select {
+	max-width: 100%;
+	padding: 10px;
+	border: 1px solid #c8d0d8;
+	border-radius: 5px;
+	background-color: white;
+	color: #333;
+	font-family: inherit;
+	font-size: 14px;
 }
 
 .eremua {
-    width: 100%;
+	width: 100%;
 }
 
 textarea {
-    min-height: 110px;
-    resize: vertical;
+	min-height: 110px;
+	resize: vertical;
 }
 
 input[type="file"] {
-    max-width: 100%;
-    font-family: inherit;
-    font-size: 14px;
+	max-width: 100%;
+	font-family: inherit;
+	font-size: 14px;
 }
 
 /* Egutegiaren eremua */
-.formularioa .ui-calendar,
-.formularioa .ui-datepicker {
-    max-width: 100%;
+.formularioa .ui-calendar, .formularioa .ui-datepicker {
+	max-width: 100%;
 }
 
 .formularioa .ui-calendar input {
-    width: 100%;
+	width: 100%;
 }
 
-input:focus,
-textarea:focus,
-select:focus {
-    outline: 2px solid #a8c9e2;
-    outline-offset: 1px;
+input:focus, textarea:focus, select:focus {
+	outline: 2px solid #a8c9e2;
+	outline-offset: 1px;
 }
 
 /* Botoiak */
-input[type="submit"],
-input[type="button"],
-button {
-    margin: 5px;
-    padding: 11px 20px;
-    border: none;
-    border-radius: 5px;
-    background-color: #2e6b96;
-    color: white;
-    font-family: inherit;
-    font-size: 14px;
-    cursor: pointer;
+input[type="submit"], input[type="button"], button {
+	margin: 5px;
+	padding: 11px 20px;
+	border: none;
+	border-radius: 5px;
+	background-color: #2e6b96;
+	color: white;
+	font-family: inherit;
+	font-size: 14px;
+	cursor: pointer;
 }
 
-input[type="submit"]:hover,
-input[type="button"]:hover,
-button:hover {
-    background-color: #225373;
+input[type="submit"]:hover, input[type="button"]:hover, button:hover {
+	background-color: #225373;
 }
 
 .botoiak {
-    margin-top: 20px;
-    text-align: center;
+	margin-top: 20px;
+	text-align: center;
 }
 
 /* Hasierako menua */
 .menua {
-    max-width: 320px;
-    margin: 30px auto;
+	max-width: 320px;
+	margin: 30px auto;
 }
 
 .menua input {
-    width: 100%;
-    margin: 0;
+	width: 100%;
+	margin: 0;
 }
 
 /* Bilaketa */
 .bilaketa {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 25px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 25px;
 }
 
 .bilaketa input[type="text"] {
-    width: 280px;
+	width: 280px;
 }
 
 /* Emaitzen taula */
 .eskaintzak {
-    width: 100%;
-    margin: 25px auto;
-    border-collapse: collapse;
-    font-size: 14px;
-    text-align: left;
+	width: 100%;
+	margin: 25px auto;
+	border-collapse: collapse;
+	font-size: 14px;
+	text-align: left;
 }
 
-.eskaintzak th,
-.eskaintzak td {
-    padding: 12px;
-    border-bottom: 1px solid #dfe5eb;
-    overflow-wrap: anywhere;
+.eskaintzak th, .eskaintzak td {
+	padding: 12px;
+	border-bottom: 1px solid #dfe5eb;
+	overflow-wrap: anywhere;
 }
 
 .eskaintzak th {
-    background-color: #eaf1f7;
-    color: #285779;
+	background-color: #eaf1f7;
+	color: #285779;
 }
 
 .eskaintzak tbody tr:nth-child(even) {
-    background-color: #f8fafc;
+	background-color: #f8fafc;
 }
 
 .eskaintzak tbody tr:hover {
-    background-color: #eef4f8;
+	background-color: #eef4f8;
 }
 
 /* Mezuak eta laguntza */
 .errorea {
-    color: #b00020;
-    list-style: none;
-    padding: 0;
+	color: #b00020;
+	list-style: none;
+	padding: 0;
 }
 
 .arrakasta {
-    color: #23743b;
-    list-style: none;
-    padding: 0;
+	color: #23743b;
+	list-style: none;
+	padding: 0;
 }
 
 .laguntza {
-    display: block;
-    margin-top: 6px;
-    color: #6b7280;
-    font-size: 12px;
+	display: block;
+	margin-top: 6px;
+	color: #6b7280;
+	font-size: 12px;
 }
 
 /* Pantaila txikiak */
-@media (max-width: 650px) {
-    body {
-        width: calc(100% - 20px);
-        margin: 20px auto;
-        padding: 20px 15px;
-    }
-
-    .formularioa,
-    .formularioa tbody,
-    .formularioa tr,
-    .formularioa td {
-        display: block;
-        width: 100%;
-    }
-
-    .formularioa tr {
-        margin-bottom: 16px;
-    }
-
-    .etiketa {
-        padding: 0 0 6px;
-    }
-
-    .eskaintzak {
-        display: block;
-        overflow-x: auto;
-    }
+@media ( max-width : 650px) {
+	body {
+		width: calc(100% - 20px);
+		margin: 20px auto;
+		padding: 20px 15px;
+	}
+	.formularioa, .formularioa tbody, .formularioa tr, .formularioa td {
+		display: block;
+		width: 100%;
+	}
+	.formularioa tr {
+		margin-bottom: 16px;
+	}
+	.etiketa {
+		padding: 0 0 6px;
+	}
+	.eskaintzak {
+		display: block;
+		overflow-x: auto;
+	}
+	.produktu-irudia {
+		display: block;
+		max-width: 100%;
+		width: 350px;
+		max-height: 350px;
+		object-fit: contain;
+		margin: 20px auto;
+		border-radius: 8px;
+	}
 }

@@ -10,6 +10,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Base64;
 
 import configuration.UtilDate;
 import domain.Sale;
@@ -100,6 +101,31 @@ public class EskaintzaBean implements Serializable {
 		}
 
 		return behinBehinekoa.toFile();
+	}
+
+	public String getProduktuarenIrudia() {
+		if (aukeratutakoEskaintza == null || aukeratutakoEskaintza.getFile() == null
+				|| aukeratutakoEskaintza.getFile().isBlank()) {
+			return null;
+		}
+
+		Path karpeta = Paths.get("src", "main", "resources", "images").toAbsolutePath().normalize();
+
+		Path fitxategia = karpeta.resolve(aukeratutakoEskaintza.getFile()).normalize();
+
+		if (!fitxategia.startsWith(karpeta) || !Files.isRegularFile(fitxategia)) {
+			return null;
+		}
+
+		try {
+			byte[] edukia = Files.readAllBytes(fitxategia);
+
+			return "data:image/png;base64," + Base64.getEncoder().encodeToString(edukia);
+
+		} catch (IOException e) {
+			e.printStackTrace();
+			return null;
+		}
 	}
 
 	public void bilatu() {
