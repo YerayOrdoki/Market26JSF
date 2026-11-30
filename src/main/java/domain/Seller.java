@@ -6,7 +6,12 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import javax.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+
 
 
 @Entity
@@ -20,7 +25,7 @@ public class Seller implements Serializable {
 	private String email;
 	private String name; 
 	private String password;
-	@OneToMany(fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
+	@OneToMany(mappedBy = "seller", fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
 	private List<Sale> sales=new ArrayList<Sale>();
 
 	public Seller() {

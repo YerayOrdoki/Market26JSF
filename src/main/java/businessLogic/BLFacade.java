@@ -16,7 +16,6 @@ import exceptions.SellerAlreadyExistException;
 import java.awt.image.BufferedImage;
 import java.awt.Image;
 
-import gui.*;
 /**
  * Interface that specifies the business logic.
  */
