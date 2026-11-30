@@ -19,8 +19,12 @@
 		<faces.version>4.0.6</faces.version>
 		<servlet.version>6.0.0</servlet.version>
 		<cdi.version>4.0.1</cdi.version>
+		<inject.version>2.0.1</inject.version>
 		<weld.version>5.1.5.Final</weld.version>
 		<junit.version>5.10.2</junit.version>
+		<hibernate.version>7.4.16.Final</hibernate.version>
+		<mariadb.version>3.5.0</mariadb.version>
+		<jbosslogging.version>3.6.1.Final</jbosslogging.version>
 	</properties>
 
 	<dependencyManagement>
@@ -52,19 +56,46 @@
 			<scope>provided</scope>
 		</dependency>
 
-		<!-- CDI API -->
+		<!-- CDI API: WAR-ean joan behar da (Tomcat-ek ez du ematen) -->
 		<dependency>
 			<groupId>jakarta.enterprise</groupId>
 			<artifactId>jakarta.enterprise.cdi-api</artifactId>
 			<version>${cdi.version}</version>
-			<scope>provided</scope>
 		</dependency>
 
-		<!-- CDI inplementazioa Tomcat-erako -->
+		<!-- @Named eta @Inject -->
+		<dependency>
+			<groupId>jakarta.inject</groupId>
+			<artifactId>jakarta.inject-api</artifactId>
+			<version>${inject.version}</version>
+		</dependency>
+
+		<!-- CDI inplementazioa Tomcat-erako (shaded -> core) -->
 		<dependency>
 			<groupId>org.jboss.weld.servlet</groupId>
-			<artifactId>weld-servlet-shaded</artifactId>
+			<artifactId>weld-servlet-core</artifactId>
 			<version>${weld.version}</version>
+		</dependency>
+
+		<!-- Hibernate ORM (jakarta.persistence-api ekartzen du) -->
+		<dependency>
+			<groupId>org.hibernate.orm</groupId>
+			<artifactId>hibernate-core</artifactId>
+			<version>${hibernate.version}</version>
+		</dependency>
+
+		<!-- MariaDB JDBC driver-a -->
+		<dependency>
+			<groupId>org.mariadb.jdbc</groupId>
+			<artifactId>mariadb-java-client</artifactId>
+			<version>${mariadb.version}</version>
+		</dependency>
+
+		<!-- Hibernate 7-k JBoss Logging 3.6 behar du -->
+		<dependency>
+			<groupId>org.jboss.logging</groupId>
+			<artifactId>jboss-logging</artifactId>
+			<version>${jbosslogging.version}</version>
 		</dependency>
 
 		<!-- Unitate-probak -->
