@@ -2,7 +2,7 @@ package eredua.bean;
 
 import businessLogic.BLFacade;
 import businessLogic.BLFacadeImplementation;
-import dataAccess.DataAccess;
+import dataAccess.HibernateDataAccess;
 
 public class FacadeBean {
 
@@ -13,7 +13,7 @@ public class FacadeBean {
     private FacadeBean() {
         try {
             facadeInterface = new BLFacadeImplementation(
-                    new DataAccess()
+                    new HibernateDataAccess ()
             );
         } catch (Exception e) {
             System.out.println(
