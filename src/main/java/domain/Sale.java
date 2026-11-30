@@ -14,7 +14,7 @@ import jakarta.persistence.*;
 public class Sale implements Serializable {
 	
 	@Id 
-	@GeneratedValue
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private Integer saleNumber;
 	private String title;
 	private String description;
@@ -23,6 +23,7 @@ public class Sale implements Serializable {
 	private Date pubDate;
 	private String fileName;
 	
+	@ManyToOne
 	private Seller seller;  
 	
 	public Sale(){
