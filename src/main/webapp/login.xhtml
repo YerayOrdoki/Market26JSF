@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html">
+
+<h:head>
+	<title>MarketJSF - Saioa hasi</title>
+	<meta charset="UTF-8" />
+	<h:outputStylesheet name="css/style.css" />
+</h:head>
+
+<h:body>
+
+	<h1>Saioa hasi</h1>
+
+	<h:form id="loginForm">
+
+		<h:messages id="mezuak" infoClass="arrakasta" warnClass="errorea"
+			errorClass="errorea" fatalClass="errorea" />
+
+		<h:panelGrid columns="2" styleClass="formularioa"
+			columnClasses="etiketa,balioa">
+
+			<h:outputLabel for="email" value="Posta elektronikoa:" />
+			<h:inputText id="email" value="#{loginBean.email}"
+				styleClass="eremua" required="true"
+				requiredMessage="Idatzi posta elektronikoa." />
+
+			<h:outputLabel for="pasahitza" value="Pasahitza:" />
+			<h:inputSecret id="pasahitza" value="#{loginBean.pasahitza}"
+				styleClass="eremua" required="true"
+				requiredMessage="Idatzi pasahitza." />
+
+		</h:panelGrid>
+
+		<div class="botoiak">
+			<h:commandButton value="Saioa hasi" action="#{loginBean.login}" />
+		</div>
+
+	</h:form>
+
+	<h1>Erregistratu</h1>
+
+	<h:form id="erregistroForm">
+
+		<h:panelGrid columns="2" styleClass="formularioa"
+			columnClasses="etiketa,balioa">
+
+			<h:outputLabel for="rizena" value="Izena:" />
+			<h:inputText id="rizena" value="#{loginBean.izena}"
+				styleClass="eremua" required="true" requiredMessage="Idatzi izena." />
+
+			<h:outputLabel for="remail" value="Posta elektronikoa:" />
+			<h:inputText id="remail" value="#{loginBean.email}"
+				styleClass="eremua" required="true"
+				requiredMessage="Idatzi posta elektronikoa." />
+
+			<h:outputLabel for="rpasahitza" value="Pasahitza:" />
+			<h:inputSecret id="rpasahitza" value="#{loginBean.pasahitza}"
+				styleClass="eremua" required="true"
+				requiredMessage="Idatzi pasahitza." />
+
+		</h:panelGrid>
+
+		<div class="botoiak">
+			<h:commandButton value="Erregistratu"
+				action="#{loginBean.erregistratu}" />
+		</div>
+
+	</h:form>
+
+	<p>
+		<h:button value="Hasierara itzuli" outcome="index" />
+	</p>
+
+</h:body>
+
+</html>

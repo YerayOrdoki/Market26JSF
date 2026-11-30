@@ -1,147 +1,122 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
-      xmlns:p="primefaces"
-      xmlns:pt="jakarta.faces.passthrough">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces"
+	xmlns:pt="jakarta.faces.passthrough">
 
 <h:head>
-    <title>MarketJSF - Eskaintza sortu</title>
-    <meta charset="UTF-8" />
+	<title>MarketJSF - Eskaintza sortu</title>
+	<meta charset="UTF-8" />
 
-    <h:outputStylesheet name="css/style.css" />
+	<h:outputStylesheet name="css/style.css" />
 </h:head>
 
 <h:body>
 
-    <h1>Eskaintza sortu</h1>
+	<h1>Eskaintza sortu</h1>
 
-    <h:form id="sortuForm"
-            enctype="multipart/form-data">
+	<h:panelGroup rendered="#{!loginBean.saioaHasita}">
+		<p>
+			<h:outputText value="Eskaintza sortzeko saioa hasi behar duzu." />
+		</p>
+		<h:button value="Saioa hasi" outcome="login" />
+	</h:panelGroup>
 
-        <h:messages id="mezuak"
-                    infoClass="arrakasta"
-                    warnClass="errorea"
-                    errorClass="errorea"
-                    fatalClass="errorea" />
+	<h:form id="sortuForm" enctype="multipart/form-data"
+		rendered="#{loginBean.saioaHasita}">
 
-        <h:panelGrid columns="2"
-                     styleClass="formularioa"
-                     columnClasses="etiketa,balioa">
+		<h:messages id="mezuak" infoClass="arrakasta" warnClass="errorea"
+			errorClass="errorea" fatalClass="errorea" />
 
-            <h:outputLabel for="izenburua"
-                           value="Izenburua:" />
+		<h:panelGrid columns="2" styleClass="formularioa"
+			columnClasses="etiketa,balioa">
 
-            <h:inputText id="izenburua"
-                         value="#{eskaintzaBean.izenburua}"
-                         styleClass="eremua"
-                         required="true"
-                         requiredMessage="Idatzi izenburua." />
+			<h:outputLabel for="izenburua" value="Izenburua:" />
 
-
-            <h:outputLabel for="deskribapena"
-                           value="Deskribapena:" />
-
-            <h:inputTextarea id="deskribapena"
-                             value="#{eskaintzaBean.deskribapena}"
-                             styleClass="eremua"
-                             rows="4"
-                             required="true"
-                             requiredMessage="Idatzi deskribapena." />
+			<h:inputText id="izenburua" value="#{eskaintzaBean.izenburua}"
+				styleClass="eremua" required="true"
+				requiredMessage="Idatzi izenburua." />
 
 
-            <h:outputLabel for="prezioa"
-                           value="Prezioa (€):" />
+			<h:outputLabel for="deskribapena" value="Deskribapena:" />
 
-            <h:inputText id="prezioa"
-                         value="#{eskaintzaBean.prezioa}"
-                         styleClass="eremua"
-                         required="true"
-                         requiredMessage="Idatzi prezioa."
-                         converterMessage="Prezioak zenbaki bat izan behar du. Adibidez: 25.50." />
+			<h:inputTextarea id="deskribapena"
+				value="#{eskaintzaBean.deskribapena}" styleClass="eremua" rows="4"
+				required="true" requiredMessage="Idatzi deskribapena." />
 
 
-            <h:outputLabel for="egoera"
-                           value="Produktuaren egoera:" />
+			<h:outputLabel for="prezioa" value="Prezioa (€):" />
 
-            <h:selectOneMenu id="egoera"
-                             value="#{eskaintzaBean.egoera}"
-                             styleClass="eremua">
-
-                <f:selectItem itemValue="0"
-                              itemLabel="Berria" />
-
-                <f:selectItem itemValue="1"
-                              itemLabel="Oso ona" />
-
-                <f:selectItem itemValue="2"
-                              itemLabel="Egokia" />
-
-                <f:selectItem itemValue="3"
-                              itemLabel="Oso zaharra" />
-
-            </h:selectOneMenu>
+			<h:inputText id="prezioa" value="#{eskaintzaBean.prezioa}"
+				styleClass="eremua" required="true"
+				requiredMessage="Idatzi prezioa."
+				converterMessage="Prezioak zenbaki bat izan behar du. Adibidez: 25.50." />
 
 
-            <h:outputLabel for="argitaratzeData"
-                           value="Argitaratze-data:" />
+			<h:outputLabel for="egoera" value="Produktuaren egoera:" />
 
-            <h:panelGroup>
+			<h:selectOneMenu id="egoera" value="#{eskaintzaBean.egoera}"
+				styleClass="eremua">
 
-                <p:datePicker id="argitaratzeData"
-                              value="#{eskaintzaBean.argitaratzeData}"
-                              pattern="yyyy-MM-dd"
-                              timeZone="Europe/Madrid"
-                              inline="false"
-                              required="true"
-                              requiredMessage="Aukeratu argitaratze-data."
-                              converterMessage="Argitaratze-data ez da zuzena." />
+				<f:selectItem itemValue="0" itemLabel="Berria" />
 
-                <h:outputText value="Egin klik eremuan egutegiko egun bat aukeratzeko."
-                              styleClass="laguntza" />
+				<f:selectItem itemValue="1" itemLabel="Oso ona" />
 
-            </h:panelGroup>
+				<f:selectItem itemValue="2" itemLabel="Egokia" />
+
+				<f:selectItem itemValue="3" itemLabel="Oso zaharra" />
+
+			</h:selectOneMenu>
 
 
-            <h:outputLabel for="saltzaileEmaila"
-                           value="Saltzailearen emaila:" />
+			<h:outputLabel for="argitaratzeData" value="Argitaratze-data:" />
 
-            <h:inputText id="saltzaileEmaila"
-                         value="#{eskaintzaBean.saltzaileEmaila}"
-                         styleClass="eremua"
-                         required="true"
-                         requiredMessage="Idatzi saltzailearen emaila." />
+			<h:panelGroup>
+
+				<p:datePicker id="argitaratzeData"
+					value="#{eskaintzaBean.argitaratzeData}" pattern="yyyy-MM-dd"
+					timeZone="Europe/Madrid" inline="false" required="true"
+					requiredMessage="Aukeratu argitaratze-data."
+					converterMessage="Argitaratze-data ez da zuzena." />
+
+				<h:outputText
+					value="Egin klik eremuan egutegiko egun bat aukeratzeko."
+					styleClass="laguntza" />
+
+			</h:panelGroup>
 
 
-            <h:outputLabel for="irudia"
-                           value="Produktuaren irudia:" />
+			<h:outputLabel value="Saltzailea:" />
 
-            <h:panelGroup>
+			<h:outputText
+				value="#{loginBean.erabiltzailea.name} (#{loginBean.erabiltzailea.email})" />
 
-                <h:inputFile id="irudia"
-                             value="#{eskaintzaBean.irudia}"
-                             pt:accept="image/jpeg,image/png" />
 
-                <h:outputText value="Aukerakoa. JPG edo PNG irudia."
-                              styleClass="laguntza" />
+			<h:outputLabel for="irudia" value="Produktuaren irudia:" />
 
-            </h:panelGroup>
+			<h:panelGroup>
 
-        </h:panelGrid>
+				<h:inputFile id="irudia" value="#{eskaintzaBean.irudia}"
+					pt:accept="image/jpeg,image/png" />
 
-        <div class="botoiak">
+				<h:outputText value="Aukerakoa. JPG edo PNG irudia."
+					styleClass="laguntza" />
 
-            <h:commandButton value="Sortu eskaintza"
-                             action="#{eskaintzaBean.sortuEskaintza}" />
+			</h:panelGroup>
 
-        </div>
+		</h:panelGrid>
 
-    </h:form>
+		<div class="botoiak">
 
-    <p>
-        <h:button value="Hasierara itzuli"
-                  outcome="index" />
-    </p>
+			<h:commandButton value="Sortu eskaintza"
+				action="#{eskaintzaBean.sortuEskaintza}" />
+
+		</div>
+
+	</h:form>
+
+	<p>
+		<h:button value="Hasierara itzuli" outcome="index" />
+	</p>
 
 </h:body>
 

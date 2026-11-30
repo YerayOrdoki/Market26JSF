@@ -10,6 +10,14 @@
 <h:body>
 
 	<h1>MarketJSF</h1>
+
+	<h:form rendered="#{loginBean.saioaHasita}">
+		<p>
+			<h:outputText value="Kaixo, #{loginBean.erabiltzailea.name}" />
+			<h:commandButton value="Saioa itxi" action="#{loginBean.logout}" />
+		</p>
+	</h:form>
+
 	<h2>Aukeratu eragiketa</h2>
 
 	<div class="menua">
@@ -19,6 +27,11 @@
 
 		<p>
 			<h:button value="Eskaintza sortu" outcome="sortu" />
+		</p>
+
+		<p>
+			<h:button value="Saioa hasi / Erregistratu" outcome="login"
+				rendered="#{!loginBean.saioaHasita}" />
 		</p>
 	</div>
 

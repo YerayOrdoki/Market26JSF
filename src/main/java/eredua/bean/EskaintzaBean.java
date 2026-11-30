@@ -20,11 +20,14 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 import jakarta.servlet.http.Part;
+import jakarta.inject.Inject;
 
 @Named("eskaintzaBean")
 @SessionScoped
 public class EskaintzaBean implements Serializable {
 	private static final long serialVersionUID = 1L;
+	@Inject
+	private LoginBean loginBean;
 	private Sale aukeratutakoEskaintza;
 
 	// Hasierako datuak
@@ -57,9 +60,12 @@ public class EskaintzaBean implements Serializable {
 
 		try {
 			fitxategia = prestatuIrudia();
-
+			if (!loginBean.isSaioaHasita()) {
+			    erakutsiMezua(FacesMessage.SEVERITY_ERROR, "Saioa hasi behar duzu eskaintza sortzeko.");
+			    return;
+			}
 			Sale eskaintza = FacadeBean.getBusinessLogic().createSale(izenburua, deskribapena, egoera, prezioa,
-					UtilDate.trim(argitaratzeData), saltzaileEmaila, fitxategia);
+					UtilDate.trim(argitaratzeData), loginBean.getErabiltzailea().getEmail(), fitxategia);
 
 			if (eskaintza == null) {
 				erakutsiMezua(FacesMessage.SEVERITY_ERROR, "Ez da eskaintza sortu.");
