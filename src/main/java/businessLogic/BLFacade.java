@@ -6,15 +6,11 @@ import java.util.List;
 
 import domain.Sale;
 import domain.Seller;
-import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
 import exceptions.SellerAlreadyExistException;
 
-
-import java.awt.image.BufferedImage;
-import java.awt.Image;
 
 /**
  * Interface that specifies the business logic.
