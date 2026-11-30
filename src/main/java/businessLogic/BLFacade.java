@@ -63,7 +63,7 @@ public interface BLFacade  {
 	 public void initializeBD();
 	
 		
-	 public Image downloadImage(String imageName);
+	 
 	
 	 public Seller login(String email, String password);
 	

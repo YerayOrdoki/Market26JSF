@@ -8,16 +8,12 @@ import java.util.List;
 import dataAccess.HibernateDataAccess;
 import domain.Sale;
 import domain.Seller;
-import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
 import exceptions.SellerAlreadyExistException;
 
-import java.awt.image.BufferedImage;
-import java.awt.Image;
-import javax.imageio.ImageIO;
-import java.io.IOException;
+
 
 
 /**
@@ -25,10 +21,7 @@ import java.io.IOException;
  */
 
 public class BLFacadeImplementation  implements BLFacade {
-	 private static final int baseSize = 160;
-
-		private static final String basePath="src/main/resources/images/";
-		HibernateDataAccess  dbManager;
+	HibernateDataAccess  dbManager;
 
 	public BLFacadeImplementation()  {		
 		System.out.println("Creating BLFacadeImplementation instance");
@@ -72,19 +65,10 @@ public class BLFacadeImplementation  implements BLFacade {
 			dbManager.close();
 			return rides;
 		}
-	/**
-	    * {@inheritDoc}
-	    */
-	 public BufferedImage getFile(String fileName) {
-		return dbManager.getFile(fileName);
-	}
+	
 
     
-	public void close() {
-		HibernateDataAccess  dB4oManager=new HibernateDataAccess ();
-		dB4oManager.close();
-
-	}
+	
 
 	/**
 	 * {@inheritDoc}
@@ -95,18 +79,7 @@ public class BLFacadeImplementation  implements BLFacade {
 		dbManager.initializeDB();
 		dbManager.close();
 	}
-    /**
-	 * {@inheritDoc}
-	 */
-    public Image downloadImage(String imageName) {
-        File image = new File(basePath+imageName);
-        try {
-            return ImageIO.read(image);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
+   
 
    
     public Seller login(String email, String password) {
