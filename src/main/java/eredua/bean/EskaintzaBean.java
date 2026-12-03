@@ -21,6 +21,8 @@ import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 import jakarta.servlet.http.Part;
 import jakarta.inject.Inject;
+import domain.Review;
+import exceptions.ReviewAlreadyExistException;
 
 @Named("eskaintzaBean")
 @SessionScoped
@@ -47,6 +49,11 @@ public class EskaintzaBean implements Serializable {
 	private String bilaketa = "";
 	private List<Sale> eskaintzak = new ArrayList<>();
 
+	private int nota = 5;
+	private String iruzkina;
+	private List<Review> berrikuspenak = new ArrayList<>();
+	private double batezBestekoa;
+
 	public void agurtu() {
 		if (izena == null || izena.isBlank()) {
 			mezua = "Idatzi zure izena.";
@@ -61,8 +68,8 @@ public class EskaintzaBean implements Serializable {
 		try {
 			fitxategia = prestatuIrudia();
 			if (!loginBean.isSaioaHasita()) {
-			    erakutsiMezua(FacesMessage.SEVERITY_ERROR, "Saioa hasi behar duzu eskaintza sortzeko.");
-			    return;
+				erakutsiMezua(FacesMessage.SEVERITY_ERROR, "Saioa hasi behar duzu eskaintza sortzeko.");
+				return;
 			}
 			Sale eskaintza = FacadeBean.getBusinessLogic().createSale(izenburua, deskribapena, egoera, prezioa,
 					UtilDate.trim(argitaratzeData), loginBean.getErabiltzailea().getEmail(), fitxategia);
@@ -112,6 +119,9 @@ public class EskaintzaBean implements Serializable {
 
 	public String ikusiEskaintza(Sale eskaintza) {
 		aukeratutakoEskaintza = eskaintza;
+		nota = 5;
+		iruzkina = null;
+		kargatuBalorazioak();
 		return "produktua?faces-redirect=true";
 	}
 
@@ -257,5 +267,68 @@ public class EskaintzaBean implements Serializable {
 			e.printStackTrace();
 			return null;
 		}
+	}
+
+	private void kargatuBalorazioak() {
+		if (aukeratutakoEskaintza == null) {
+			berrikuspenak = new ArrayList<>();
+			batezBestekoa = 0;
+			return;
+		}
+		Integer zenbakia = aukeratutakoEskaintza.getSaleNumber();
+		berrikuspenak = FacadeBean.getBusinessLogic().getReviews(zenbakia);
+		batezBestekoa = FacadeBean.getBusinessLogic().getAverageRating(zenbakia);
+	}
+
+	public void bidaliBalorazioa() {
+		if (aukeratutakoEskaintza == null) {
+			erakutsiMezua(FacesMessage.SEVERITY_ERROR, "Ez duzu produkturik aukeratu.");
+			return;
+		}
+		if (!loginBean.isSaioaHasita()) {
+			erakutsiMezua(FacesMessage.SEVERITY_ERROR, "Saioa hasi behar duzu baloratzeko.");
+			return;
+		}
+		try {
+			Review r = FacadeBean.getBusinessLogic().createReview(aukeratutakoEskaintza.getSaleNumber(),
+					loginBean.getErabiltzailea().getEmail(), nota, iruzkina);
+			if (r == null) {
+				erakutsiMezua(FacesMessage.SEVERITY_ERROR, "Ez da balorazioa sortu.");
+			} else {
+				erakutsiMezua(FacesMessage.SEVERITY_INFO, "Eskerrik asko zure iritziagatik!");
+				nota = 5;
+				iruzkina = null;
+				kargatuBalorazioak();
+			}
+		} catch (ReviewAlreadyExistException e) {
+			erakutsiMezua(FacesMessage.SEVERITY_WARN, e.getMessage());
+		} catch (Exception e) {
+			e.printStackTrace();
+			erakutsiMezua(FacesMessage.SEVERITY_ERROR, e.getMessage());
+		}
+	}
+
+	public int getNota() {
+		return nota;
+	}
+
+	public void setNota(int nota) {
+		this.nota = nota;
+	}
+
+	public String getIruzkina() {
+		return iruzkina;
+	}
+
+	public void setIruzkina(String iruzkina) {
+		this.iruzkina = iruzkina;
+	}
+
+	public List<Review> getBerrikuspenak() {
+		return berrikuspenak;
+	}
+
+	public double getBatezBestekoa() {
+		return batezBestekoa;
 	}
 }

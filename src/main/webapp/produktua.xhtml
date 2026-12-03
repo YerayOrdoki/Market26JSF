@@ -43,6 +43,56 @@
 			€
 		</p>
 
+		<h3>Balorazioak</h3>
+		<p>
+			Batez bestekoa:
+			<h:outputText value="#{eskaintzaBean.batezBestekoa}">
+				<f:convertNumber maxFractionDigits="1" />
+			</h:outputText>
+			/ 5
+		</p>
+
+		<h:panelGroup layout="block" rendered="#{loginBean.saioaHasita}">
+			<h:form id="reviewForm">
+				<h:messages globalOnly="true" styleClass="review-msg" />
+
+				<h:outputLabel for="nota" value="Nota: " />
+				<h:selectOneMenu id="nota" value="#{eskaintzaBean.nota}">
+					<f:selectItem itemValue="1" itemLabel="1 - Oso txarra" />
+					<f:selectItem itemValue="2" itemLabel="2 - Txarra" />
+					<f:selectItem itemValue="3" itemLabel="3 - Onargarria" />
+					<f:selectItem itemValue="4" itemLabel="4 - Ona" />
+					<f:selectItem itemValue="5" itemLabel="5 - Oso ona" />
+				</h:selectOneMenu>
+
+				<br />
+				<h:inputTextarea id="iruzkina" value="#{eskaintzaBean.iruzkina}"
+					rows="3" cols="40">
+					<f:validateLength maximum="300" />
+				</h:inputTextarea>
+				<h:message for="iruzkina" styleClass="review-msg" />
+
+				<br />
+				<h:commandButton value="Baloratu"
+					action="#{eskaintzaBean.bidaliBalorazioa}" />
+			</h:form>
+		</h:panelGroup>
+
+		<h:panelGroup rendered="#{not loginBean.saioaHasita}">
+			<p class="laguntza">Saioa hasi behar duzu baloratzeko.</p>
+		</h:panelGroup>
+
+		<ui:repeat value="#{eskaintzaBean.berrikuspenak}" var="r">
+			<div class="review-txartela">
+				<strong>#{r.author.name}</strong> - #{r.rating} / 5 <small>
+					<h:outputText value="#{r.date}">
+						<f:convertDateTime pattern="yyyy/MM/dd HH:mm" />
+					</h:outputText>
+				</small>
+				<p>#{r.comment}</p>
+			</div>
+		</ui:repeat>
+
 	</h:panelGroup>
 
 	<h:panelGroup layout="block"
