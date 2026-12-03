@@ -67,4 +67,7 @@ public interface BLFacade {
 	public Review createReview(Integer saleNumber, String sellerEmail, int rating, String comment)
 			throws ParamNullException, ReviewAlreadyExistException;
 
+	public List<Review> getReviews(Integer saleNumber);
+
+	public double getAverageRating(Integer saleNumber);
 }

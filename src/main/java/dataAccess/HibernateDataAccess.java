@@ -1,6 +1,5 @@
 package dataAccess;
 
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.Date;
 import java.util.List;
@@ -65,6 +64,10 @@ public class HibernateDataAccess {
 			Sale s2 = seller2.addSale("Telefonoa", "Telefono mugikorra", 2, 80f, today, null);
 			db.persist(s1);
 			db.persist(s2);
+			
+			Review r1 = new Review(s1, seller2, 5, "Oso ona!");
+			s1.getReviews().add(r1);
+			db.persist(r1);
 
 			db.getTransaction().commit();
 		} catch (RuntimeException e) {
