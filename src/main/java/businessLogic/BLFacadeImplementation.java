@@ -6,10 +6,12 @@ import java.util.List;
 
 
 import dataAccess.HibernateDataAccess;
+import domain.Review;
 import domain.Sale;
 import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
+import exceptions.ReviewAlreadyExistException;
 import exceptions.SaleAlreadyExistException;
 import exceptions.SellerAlreadyExistException;
 
@@ -94,6 +96,16 @@ public class BLFacadeImplementation  implements BLFacade {
         dbManager.open();
         try {
             return dbManager.register(email, name, password);
+        } finally {
+            dbManager.close();
+        }
+    }
+    
+    public Review createReview(Integer saleNumber, String sellerEmail, int rating, String comment)
+            throws ParamNullException, ReviewAlreadyExistException {
+        dbManager.open();
+        try {
+            return dbManager.createReview(saleNumber, sellerEmail, rating, comment);
         } finally {
             dbManager.close();
         }

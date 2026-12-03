@@ -5,10 +5,12 @@ import java.io.File;
 import java.util.Date;
 import java.util.List;
 
+import domain.Review;
 import domain.Sale;
 import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
+import exceptions.ReviewAlreadyExistException;
 import exceptions.SaleAlreadyExistException;
 import exceptions.SellerAlreadyExistException;
 import jakarta.persistence.*;
@@ -49,6 +51,7 @@ public class HibernateDataAccess {
 		try {
 			db.getTransaction().begin();
 
+			db.createQuery("DELETE FROM Review").executeUpdate();
 			db.createQuery("DELETE FROM Sale").executeUpdate();
 			db.createQuery("DELETE FROM Seller").executeUpdate();
 
@@ -149,8 +152,60 @@ public class HibernateDataAccess {
 		}
 	}
 
-	public BufferedImage getFile(String fileName) {
+	public Review createReview(Integer saleNumber, String sellerEmail, int rating, String comment)
+			throws ParamNullException, ReviewAlreadyExistException {
 		// TODO Auto-generated method stub
-		return null;
+		if (saleNumber == null || sellerEmail == null)
+			throw new ParamNullException("Parametroak ezin dira hutsak egon");
+		if (rating < 1 || rating > 5)
+			throw new IllegalArgumentException("Nota 1 eta 5 artekoa izan behar da");
+
+		try {
+			db.getTransaction().begin();
+
+			Sale sale = db.find(Sale.class, saleNumber);
+			Seller author = db.find(Seller.class, sellerEmail);
+
+			if (sale == null || author == null) {
+				db.getTransaction().rollback();
+				return null;
+			}
+			TypedQuery<Long> query = db.createQuery("SELECT COUNT(r) FROM Review r where r.sale= :s AND r.author= :a",
+					Long.class);
+			query.setParameter("s", sale);
+			query.setParameter("a", author);
+			if (query.getSingleResult() > 0) {
+				db.getTransaction().rollback();
+				throw new ReviewAlreadyExistException("Dagoeneko baloratu duzu produktu hau");
+			}
+
+			Review review = new Review(sale, author, rating, comment);
+			sale.getReviews().add(review);
+			db.persist(review);
+			db.getTransaction().commit();
+			return review;
+		} catch (RuntimeException e) {
+			if (db.getTransaction().isActive()) {
+				db.getTransaction().rollback();
+
+			}
+			throw e;
+		}
+
+	}
+	public List<Review> getReviews(Integer saleNumber){
+		TypedQuery<Review>query=db.createQuery(
+				"SELECT r FROM Review r JOIN FETCH r.author WHERE r.sale.saleNumber= :n ORDER BY r.date DESC"
+				,Review.class);
+		query.setParameter("n", saleNumber);
+		return query.getResultList();
+	}
+	public double  getAverageRating(Integer saleNumber) {
+		TypedQuery<Double>query=db.createQuery(
+				"SELECT AVG(r.rating) FROM Review r WHERE r.sale.saleNumber= :n"
+				,Double.class);
+		query.setParameter("n", saleNumber);
+		Double avg=query.getSingleResult();
+		return avg==null? 0 :avg;
 	}
 }
