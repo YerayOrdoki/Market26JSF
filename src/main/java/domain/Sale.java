@@ -2,7 +2,9 @@ package domain;
 
 import java.awt.image.BufferedImage;
 import java.io.*;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 import javax.imageio.ImageIO;
 import jakarta.persistence.*;
@@ -25,6 +27,9 @@ public class Sale implements Serializable {
 	
 	@ManyToOne
 	private Seller seller;  
+	
+	@OneToMany(mappedBy = "sale",cascade = CascadeType.ALL)
+	private List<Review> reviews=new ArrayList<>();
 	
 	public Sale(){
 		super();
@@ -212,6 +217,30 @@ public class Sale implements Serializable {
 	
 	public String toString(){
 		return saleNumber+";"+title+";"+price;  
+	}
+
+	public Date getPubDate() {
+		return pubDate;
+	}
+
+	public void setPubDate(Date pubDate) {
+		this.pubDate = pubDate;
+	}
+
+	public String getFileName() {
+		return fileName;
+	}
+
+	public void setFileName(String fileName) {
+		this.fileName = fileName;
+	}
+
+	public List<Review> getReviews() {
+		return reviews;
+	}
+
+	public void setReviews(List<Review> reviews) {
+		this.reviews = reviews;
 	}
 
 
