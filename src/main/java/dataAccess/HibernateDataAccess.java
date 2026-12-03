@@ -20,7 +20,7 @@ import configuration.UtilDate;
 public class HibernateDataAccess {
 
 	private EntityManager db;
-	private static boolean hasieratu = false;
+	private static boolean hasieratu = true;
 
 	public static void main(String[] args) {
 		if (hasieratu) {
