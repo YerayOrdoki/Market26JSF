@@ -1,7 +1,7 @@
 package domain;
 
 import java.io.Serializable;
-import java.nio.file.attribute.UserDefinedFileAttributeView;
+
 import java.util.Date;
 import jakarta.persistence.*;
 
@@ -23,6 +23,7 @@ public class Review implements Serializable {
 
 	@ManyToOne
 	private Seller author;
+	public Review() {}
 
 	public Review(Sale sale, Seller author, int rating, String comment) {
 		this.sale = sale;
