@@ -216,7 +216,7 @@ public class HibernateDataAccess {
 	public List<Sale> getSalesByDate(Date data) {
 		Date hasiera = UtilDate.trim(data);
 		Date bukaera = new Date(hasiera.getDay());
-		TypedQuery<Sale> query = db.createQuery("SELECT s FROM Sale s WHERE s.pubDate =:h"
+		TypedQuery<Sale> query = db.createQuery("SELECT s FROM Sale s WHERE s.pubDate =: h"
 				Sale.class);
 		query.setParameter("h", hasiera);
 		
