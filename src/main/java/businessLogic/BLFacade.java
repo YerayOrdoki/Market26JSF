@@ -70,4 +70,6 @@ public interface BLFacade {
 	public List<Review> getReviews(Integer saleNumber);
 
 	public double getAverageRating(Integer saleNumber);
+	
+	public List<Sale> getSalesByDate(Date data);
 }

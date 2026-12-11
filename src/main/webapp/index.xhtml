@@ -34,6 +34,12 @@
 			<h:button value="Saioa hasi / Erregistratu" outcome="login"
 				rendered="#{!loginBean.saioaHasita}" />
 		</p>
+		<h:form>
+			<p>
+				<h:commandButton value="DATAREN bidez ESKAINTZAK BILATU"
+					action="#{eskaintzaBean.hasiDataBilaketa}" />
+			</p>
+		</h:form>
 	</div>
 
 	<h:messages style="color: red;" />

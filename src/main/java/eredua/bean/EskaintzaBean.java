@@ -53,6 +53,7 @@ public class EskaintzaBean implements Serializable {
 	private String iruzkina;
 	private List<Review> berrikuspenak = new ArrayList<>();
 	private double batezBestekoa;
+	private Date bilaketaData;
 
 	public void agurtu() {
 		if (izena == null || izena.isBlank()) {
@@ -60,6 +61,23 @@ public class EskaintzaBean implements Serializable {
 		} else {
 			mezua = "Kaixo, " + izena.trim() + "! JSF eta beana ondo dabiltza.";
 		}
+	}
+
+	public void bilatuDataz() {
+		if (bilaketaData == null) {
+			erakutsiMezua(FacesMessage.SEVERITY_ERROR, "Data bat aukeratu behar da.");
+			eskaintzak = new ArrayList<>();
+			return;
+		}
+		eskaintzak = FacadeBean.getBusinessLogic().getSalesByDate(bilaketaData);
+		if (eskaintzak.isEmpty())
+			erakutsiMezua(FacesMessage.SEVERITY_INFO, "Ez dago eskaintzarik data horretan.");
+	}
+
+	public String hasiDataBilaketa() {
+		bilaketaData = null;
+		eskaintzak = new ArrayList<>();
+		return "bilatuDataz?faces-redirect=true";
 	}
 
 	public void sortuEskaintza() {
@@ -331,4 +349,29 @@ public class EskaintzaBean implements Serializable {
 	public double getBatezBestekoa() {
 		return batezBestekoa;
 	}
+
+	public LoginBean getLoginBean() {
+		return loginBean;
+	}
+
+	public void setLoginBean(LoginBean loginBean) {
+		this.loginBean = loginBean;
+	}
+
+	public Date getBilaketaData() {
+		return bilaketaData;
+	}
+
+	public void setBilaketaData(Date bilaketaData) {
+		this.bilaketaData = bilaketaData;
+	}
+
+	public void setBerrikuspenak(List<Review> berrikuspenak) {
+		this.berrikuspenak = berrikuspenak;
+	}
+
+	public void setBatezBestekoa(double batezBestekoa) {
+		this.batezBestekoa = batezBestekoa;
+	}
+
 }

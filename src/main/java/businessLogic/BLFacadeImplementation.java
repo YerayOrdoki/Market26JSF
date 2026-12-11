@@ -119,5 +119,14 @@ public class BLFacadeImplementation implements BLFacade {
 			dbManager.close();
 		}
 	}
+	
+	public List<Sale> getSalesByDate(Date data) {
+	    dbManager.open();
+	    try {
+	        return dbManager.getSalesByDate(data);
+	    } finally {
+	        dbManager.close();
+	    }
+	}
 
 }

@@ -64,7 +64,7 @@ public class HibernateDataAccess {
 			Sale s2 = seller2.addSale("Telefonoa", "Telefono mugikorra", 2, 80f, today, null);
 			db.persist(s1);
 			db.persist(s2);
-			
+
 			Review r1 = new Review(s1, seller2, 5, "Oso ona!");
 			s1.getReviews().add(r1);
 			db.persist(r1);
@@ -196,19 +196,30 @@ public class HibernateDataAccess {
 		}
 
 	}
-	public List<Review> getReviews(Integer saleNumber){
-		TypedQuery<Review>query=db.createQuery(
-				"SELECT r FROM Review r JOIN FETCH r.author WHERE r.sale.saleNumber= :n ORDER BY r.date DESC"
-				,Review.class);
+
+	public List<Review> getReviews(Integer saleNumber) {
+		TypedQuery<Review> query = db.createQuery(
+				"SELECT r FROM Review r JOIN FETCH r.author WHERE r.sale.saleNumber= :n ORDER BY r.date DESC",
+				Review.class);
 		query.setParameter("n", saleNumber);
 		return query.getResultList();
 	}
-	public double  getAverageRating(Integer saleNumber) {
-		TypedQuery<Double>query=db.createQuery(
-				"SELECT AVG(r.rating) FROM Review r WHERE r.sale.saleNumber= :n"
-				,Double.class);
+
+	public double getAverageRating(Integer saleNumber) {
+		TypedQuery<Double> query = db.createQuery("SELECT AVG(r.rating) FROM Review r WHERE r.sale.saleNumber= :n",
+				Double.class);
 		query.setParameter("n", saleNumber);
-		Double avg=query.getSingleResult();
-		return avg==null? 0 :avg;
+		Double avg = query.getSingleResult();
+		return avg == null ? 0 : avg;
+	}
+
+	public List<Sale> getSalesByDate(Date data) {
+		Date hasiera = UtilDate.trim(data);
+		Date bukaera = new Date(hasiera.getTime() + 24L * 60 * 60 * 1000);
+		TypedQuery<Sale> query = db.createQuery("SELECT s FROM Sale s WHERE s.pubDate >= :h AND s.pubDate < :b",
+				Sale.class);
+		query.setParameter("h", hasiera);
+		query.setParameter("b", bukaera);
+		return query.getResultList();
 	}
 }
