@@ -28,6 +28,12 @@ import exceptions.ReviewAlreadyExistException;
 @SessionScoped
 public class EskaintzaBean implements Serializable {
 	private static final long serialVersionUID = 1L;
+	
+	// AA ERABILERA (Perplexity): login eta erregistroaren logika LoginBean-era
+	// bereizi nuen. Perplexityri galdetu nion bi beanak batera erabil zitzaketen
+	// eta @Inject (jakarta.inject) erabiliz bean batetik bestearen metodoak
+	// deitu daitezkeela argitu zidan.
+	
 	@Inject
 	private LoginBean loginBean;
 	private Sale aukeratutakoEskaintza;
@@ -85,6 +91,7 @@ public class EskaintzaBean implements Serializable {
 
 		try {
 			fitxategia = prestatuIrudia();
+			// AA: LoginBean-eko saioa eta emaila hemen erabiltzen dira (@Inject-ri esker).
 			if (!loginBean.isSaioaHasita()) {
 				erakutsiMezua(FacesMessage.SEVERITY_ERROR, "Saioa hasi behar duzu eskaintza sortzeko.");
 				return;

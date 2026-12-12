@@ -9,6 +9,12 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
+
+/**
+ * AA ERABILERA (Perplexity): login eta erregistroaren logika klase honetan
+ * bereiztea Perplexityrekin argitu nuen. EskaintzaBean-ek @Inject bidez
+ * erabiltzen du saioa hasita dagoen egiaztatzeko eta erabiltzailearen emaila lortzeko.
+ */
 @Named("loginBean")
 @SessionScoped
 public class LoginBean implements Serializable {
@@ -57,6 +63,7 @@ public class LoginBean implements Serializable {
 		return "index?faces-redirect=true";
 	}
 
+	
 	public boolean isSaioaHasita() {
 		return erabiltzailea != null;
 	}

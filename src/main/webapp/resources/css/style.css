@@ -1,3 +1,9 @@
+/*
+ * AA ERABILERA (Perplexity): fitxategi honen estiloa (koloreak, kutxa nagusia,
+ * botoiak, taula eta pantaila txikietarako @media) AAri eskatu nizkion koloreak
+ * eta itxura zehaztuta. Nik irizpideak eman nituen eta emaitza zuzenean
+ * erabili dut, gero eskuz doitu dut.
+ */
 /* Oinarrizko konfigurazioa */
 * {
 	box-sizing: border-box;
