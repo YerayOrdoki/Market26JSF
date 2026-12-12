@@ -3,13 +3,13 @@
 	xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
 
 <h:head>
-	<title>MarketJSF - Eskaintzak data bidez bilatu</title>
+	<title>MarketJSF - Eskaintzak data bidez </title>
 	<meta charset="UTF-8" />
 	<h:outputStylesheet name="css/style.css" />
 </h:head>
 
 <h:body>
-	<h1>Eskaintzak data bidez bilatu</h1>
+	<h1>Eskaintzak data bidez </h1>
 
 	<h:form id="dataForm">
 		<p class="bilaketa">
@@ -17,7 +17,7 @@
 			<p:datePicker id="data" value="#{eskaintzaBean.bilaketaData}"
 				pattern="yyyy-MM-dd" showIcon="true" />
 
-			<h:commandButton value="Bilatu" action="#{eskaintzaBean.bilatuDataz}" />
+			<h:commandButton value="BILATU" action="#{eskaintzaBean.bilatuDataz}" />
 		</p>
 
 		<h:messages style="color: red;" />

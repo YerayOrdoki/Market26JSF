@@ -127,6 +127,6 @@ public class BLFacadeImplementation implements BLFacade {
 	    } finally {
 	        dbManager.close();
 	    }
-	}
+	}	
 
 }
