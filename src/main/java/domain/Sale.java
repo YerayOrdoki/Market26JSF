@@ -43,6 +43,9 @@ public class Sale implements Serializable {
 		this.status = status;
 		this.price=price;
 		this.pubDate=pubDate;
+		// AA ERABILERA (Perplexity): irudia diskoan gordetzen duen zati hau
+		// AAri galdetuta egokitu nuen. Datu-basean fitxategiaren izena bakarrik
+		// gordetzen da (fileName).
 		if (file!=null) {
 		    this.fileName=file.getName();
 			try {

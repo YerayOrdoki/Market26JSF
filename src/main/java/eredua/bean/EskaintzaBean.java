@@ -250,6 +250,10 @@ public class EskaintzaBean implements Serializable {
 		this.eskaintzak = eskaintzak;
 	}
 
+	// AA ERABILERA (Perplexity): irudiak tratatzeko metodo hau AAri galdetuta
+	// sortu zen. Igotako irudia aldi baterako fitxategi batera kopiatzen da
+	// eta src/main/resources/images karpetan gordetzeko prestatzen da.
+	
 	private File prestatuIrudia() throws IOException {
 		if (irudia == null || irudia.getSize() == 0) {
 			return null;
@@ -268,7 +272,8 @@ public class EskaintzaBean implements Serializable {
 
 		return behinBehinekoa.toFile();
 	}
-
+	// AA ERABILERA (Perplexity): metodo honek irudia karpetatik irakurri eta
+	// Base64 bihurtzen du, orrian erakusteko (data:image/png;base64,...).
 	public String getProduktuarenIrudia() {
 		if (aukeratutakoEskaintza == null || aukeratutakoEskaintza.getFile() == null
 				|| aukeratutakoEskaintza.getFile().isBlank()) {
